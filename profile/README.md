@@ -96,17 +96,33 @@ composer require flexi/module-cache
 
 ```php
 <?php
-use Flexi\Core\Application;
-use Flexi\Contracts\Http\RequestInterface;
-use Flexi\Contracts\Http\ResponseInterface;
+// public/index.php
+require_once __DIR__ . '/../vendor/autoload.php';
 
-$app = new Application();
+use Flexi\Infrastructure\Ui\Web\Application;
+use Flexi\Infrastructure\Factories\ContainerFactory;
 
-$app->get('/hello', function (RequestInterface $request): ResponseInterface {
-    return response()->json(['message' => 'Hello from Flexi!']);
-});
+// Bootstrap the application with the DI container
+$container = ContainerFactory::getInstance();
+$app = new Application($container);
 
+// Run the application - routes are configured via JSON
 $app->run();
+```
+
+Define your routes in `src/Config/routes.json`:
+
+```json
+{
+  "routes": [
+    {
+      "name": "hello",
+      "path": "/hello",
+      "method": "GET",
+      "controller": "App\\Controllers\\HelloController"
+    }
+  ]
+}
 ```
 
 ---
