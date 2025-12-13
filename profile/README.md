@@ -84,8 +84,8 @@ Flexi's power comes from its rich ecosystem of specialized modules:
 ## 🚀 Getting Started
 
 ```bash
-# Install via Composer
-composer require flexi/core
+# Create a new project
+composer create-project flexi/core myapp
 
 # Or explore individual modules
 composer require flexi/module-auth
@@ -110,7 +110,7 @@ $app = new Application($container);
 $app->run();
 ```
 
-Define your routes in `src/Config/routes.json`:
+Create a custom module under `modules` directory as `modules/MyModule` and place routes in `MyModule/Config/routes.json`:
 
 ```json
 {
@@ -119,7 +119,7 @@ Define your routes in `src/Config/routes.json`:
       "name": "hello",
       "path": "/hello",
       "method": "GET",
-      "controller": "App\\Controllers\\HelloController"
+      "controller": "Flexi\\Modules\\MyModule\\Controllers\\HelloController"
     }
   ]
 }
